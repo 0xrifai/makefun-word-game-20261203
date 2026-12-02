@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhyme Forge — a word game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="brand">RHYME FORGE</div>
+    <div class="topstats">
+      <span id="round-label">Round 1 / 5</span>
+      <span id="score-label">Score 0</span>
+    </div>
+  </header>
+
+  <!-- Title screen: the how-to-play panel lives here, visible from the start. -->
+  <section id="screen-title" class="screen">
+    <h1 class="title">RHYME FORGE</h1>
+    <p class="tagline">You are the blacksmith. The forge runs on rhymes.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Each round gives you a <strong>seed word</strong>, like <strong>LIGHT</strong>.</li>
+        <li>Type a word that <strong>rhymes</strong> with it and press <strong>Enter</strong>. A real rhyme you have not used yet stokes the forge: <strong>+heat</strong>.</li>
+        <li>Reach the <strong>target heat</strong> before the forge cools to zero. Five rounds, each hotter and faster than the last.</li>
+        <li>Longer rhymes burn hotter. A wrong word or a repeat cools the forge a little.</li>
+      </ol>
+      <p class="twist"><strong>The twist:</strong> there is no word list to pick from — the rhymes live in your head. The forge only accepts words that truly rhyme with the seed, so every round is a race against your own vocabulary.</p>
+      <p class="controls"><strong>Controls:</strong> type a word, <strong>Enter</strong> to forge it · <strong>Space</strong> or click to start · <strong>R</strong> to play again</p>
+    </div>
+    <button id="start-btn" class="big-btn" type="button">Light the forge</button>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <!-- Play screen: seed, heat meter, forged chain, input, feedback. -->
+  <section id="screen-play" class="screen" hidden>
+    <p class="seed-label">Forge a rhyme for</p>
+    <h2 id="seed-word" class="seed-word">LIGHT</h2>
+    <div class="heat-wrap">
+      <div class="heat-head"><span>FORGE HEAT</span><span id="heat-numbers">40 / 100</span></div>
+      <div class="heat-track"><div id="heat-fill" class="heat-fill"></div></div>
+      <p id="cool-note" class="cool-note">The forge cools 1.0 heat a second.</p>
+    </div>
+    <div class="guess-row">
+      <input id="guess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Type a rhyme…" aria-label="Type a word that rhymes with the seed word">
+      <button id="forge-btn" class="big-btn" type="button">Forge it</button>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">Type your first rhyme.</p>
+    <div class="chain-wrap">
+      <h3>Forged chain</h3>
+      <p id="chain-empty" class="chain-empty">Nothing forged yet — the anvil is waiting.</p>
+      <ul id="chain" class="chain"></ul>
+    </div>
+  </section>
+
+  <!-- Round-end interstitial: round cleared or forge cooled. -->
+  <section id="screen-round" class="screen" hidden>
+    <h2 id="round-title" class="round-title">Round clear!</h2>
+    <p id="round-summary" class="round-summary"></p>
+    <p id="round-words" class="round-words"></p>
+    <button id="next-btn" class="big-btn" type="button">Next round</button>
+  </section>
+
+  <!-- End screen: final tally after round 5. -->
+  <section id="screen-end" class="screen" hidden>
+    <h2 class="end-title">The forge rests.</h2>
+    <p id="end-score" class="end-score"></p>
+    <p id="end-detail" class="end-detail"></p>
+    <p id="end-words" class="end-words"></p>
+    <button id="again-btn" class="big-btn" type="button">Play again</button>
+    <p class="end-hint">Press R to play again.</p>
+  </section>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
